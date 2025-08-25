@@ -1,7 +1,7 @@
 import { ReactElement } from "react";
-import { Code, Search, BarChart, Megaphone, Users, LineChart } from 'lucide-react';
+import { Code, Search, LineChart, Users, BarChart } from 'lucide-react';
 
-interface Service {
+export interface Service {
     slug: string;
     title: string;
     icon: ReactElement;
