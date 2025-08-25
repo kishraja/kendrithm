@@ -108,7 +108,7 @@ export function Header() {
           </NavigationMenuList>
         </NavigationMenu>
         <div className="flex items-center gap-4">
-          <Button asChild className="hidden lg:flex bg-accent hover:bg-accent/90">
+          <Button asChild className="hidden lg:flex btn-gradient-accent">
             <Link href="/contact">Get Consultation</Link>
           </Button>
           <Sheet>
@@ -125,8 +125,8 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground",
-                      pathname === link.href && "text-foreground"
+                      "flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground hover:bg-accent/20 rounded-md py-2",
+                      pathname === link.href && "text-foreground bg-accent/20"
                     )}
                   >
                     {link.label}
@@ -134,13 +134,13 @@ export function Header() {
                 ))}
                 <Accordion type="single" collapsible className="w-full">
                   <AccordionItem value="services" className="border-b-0">
-                    <AccordionTrigger className="px-2.5 text-lg font-medium text-muted-foreground hover:text-foreground [&[data-state=open]>svg]:rotate-180">
+                    <AccordionTrigger className="px-2.5 text-lg font-medium text-muted-foreground hover:text-foreground [&[data-state=open]>svg]:rotate-180 hover:bg-accent/20 rounded-md py-2">
                       Services
                     </AccordionTrigger>
                     <AccordionContent>
-                      <div className="pl-8 flex flex-col gap-4">
+                      <div className="pl-8 flex flex-col gap-4 mt-2">
                       {services.map((service) => (
-                         <Link key={service.href} href={service.href} className="block text-muted-foreground hover:text-foreground">
+                         <Link key={service.href} href={service.href} className="block text-muted-foreground hover:text-foreground hover:bg-accent/20 rounded-md p-2">
                           {service.title}
                         </Link>
                       ))}
@@ -148,7 +148,7 @@ export function Header() {
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
-                <Button asChild className="mt-4 bg-accent hover:bg-accent/90">
+                <Button asChild className="mt-4 btn-gradient-accent">
                   <Link href="/contact">Get Consultation</Link>
                 </Button>
               </nav>
