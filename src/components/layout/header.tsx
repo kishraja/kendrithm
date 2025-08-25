@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
-import { Menu, Mountain, X } from "lucide-react";
+import { Mountain, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Accordion,
@@ -58,8 +58,17 @@ const services = [
   },
 ];
 
+const AnimatedHamburgerIcon = ({ open }: { open: boolean }) => (
+  <div className={cn("hamburger", open && "open")}>
+    <div className="hamburger-top"></div>
+    <div className="hamburger-middle"></div>
+    <div className="hamburger-bottom"></div>
+  </div>
+);
+
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -111,10 +120,10 @@ export function Header() {
           <Button asChild className="hidden lg:flex btn-gradient-accent">
             <Link href="/contact">Get Consultation</Link>
           </Button>
-          <Sheet>
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden">
-                <Menu className="h-6 w-6" />
+                <AnimatedHamburgerIcon open={isMobileMenuOpen} />
                 <span className="sr-only">Toggle navigation menu</span>
               </Button>
             </SheetTrigger>
@@ -125,12 +134,7 @@ export function Header() {
                             <Mountain className="h-6 w-6 text-primary" />
                             <span>Kendrithm</span>
                         </Link>
-                        <SheetClose asChild>
-                             <Button variant="ghost" size="icon">
-                                <X className="h-6 w-6" />
-                                <span className="sr-only">Close menu</span>
-                            </Button>
-                        </SheetClose>
+                        {/* The close button is now handled by the animated icon */}
                     </div>
                     <nav className="flex flex-col justify-center flex-1 p-8 gap-4 text-center">
                         {navLinks.map((link) => (
@@ -138,7 +142,7 @@ export function Header() {
                             <Link
                                 href={link.href}
                                 className={cn(
-                                "text-3xl font-bold transition-colors hover:text-primary",
+                                "text-2xl font-bold transition-colors hover:text-primary",
                                 pathname === link.href && "text-primary"
                                 )}
                             >
@@ -148,14 +152,14 @@ export function Header() {
                         ))}
                         <Accordion type="single" collapsible className="w-full max-w-sm mx-auto text-center border-none">
                             <AccordionItem value="services" className="border-b-0">
-                                <AccordionTrigger className="text-3xl font-bold justify-center [&[data-state=open]>svg]:rotate-180 hover:no-underline hover:text-primary transition-colors">
+                                <AccordionTrigger className="text-2xl font-bold justify-center [&[data-state=open]>svg]:rotate-180 hover:no-underline hover:text-primary transition-colors">
                                 Services
                                 </AccordionTrigger>
                                 <AccordionContent>
                                     <div className="flex flex-col gap-4 mt-4">
                                     {services.map((service) => (
                                         <SheetClose asChild key={service.href}>
-                                            <Link href={service.href} className="text-xl text-muted-foreground hover:text-primary transition-colors">
+                                            <Link href={service.href} className="text-lg text-muted-foreground hover:text-primary transition-colors">
                                             {service.title}
                                             </Link>
                                         </SheetClose>
