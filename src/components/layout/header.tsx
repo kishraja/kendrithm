@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Mountain } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+import { Menu, Mountain, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Accordion,
@@ -118,40 +118,61 @@ export function Header() {
                 <span className="sr-only">Toggle navigation menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="bg-background/90 backdrop-blur-lg">
-              <nav className="grid gap-6 text-lg font-medium mt-10">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground hover:bg-accent/20 rounded-md py-2",
-                      pathname === link.href && "text-foreground bg-accent/20"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-                <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem value="services" className="border-b-0">
-                    <AccordionTrigger className="px-2.5 text-lg font-medium text-muted-foreground hover:text-foreground [&[data-state=open]>svg]:rotate-180 hover:bg-accent/20 rounded-md py-2">
-                      Services
-                    </AccordionTrigger>
-                    <AccordionContent>
-                      <div className="pl-8 flex flex-col gap-4 mt-2">
-                      {services.map((service) => (
-                         <Link key={service.href} href={service.href} className="block text-muted-foreground hover:text-foreground hover:bg-accent/20 rounded-md p-2">
-                          {service.title}
+            <SheetContent side="right" className="bg-background/95 w-full h-full p-0">
+                <div className="flex flex-col h-full">
+                    <div className="flex justify-between items-center p-6 border-b border-primary/20">
+                         <Link href="/" className="flex items-center gap-2 font-bold text-xl">
+                            <Mountain className="h-6 w-6 text-primary" />
+                            <span>Kendrithm</span>
                         </Link>
-                      ))}
-                      </div>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-                <Button asChild className="mt-4 btn-gradient-accent">
-                  <Link href="/contact">Get Consultation</Link>
-                </Button>
-              </nav>
+                        <SheetClose asChild>
+                             <Button variant="ghost" size="icon">
+                                <X className="h-6 w-6" />
+                                <span className="sr-only">Close menu</span>
+                            </Button>
+                        </SheetClose>
+                    </div>
+                    <nav className="flex flex-col justify-center flex-1 p-8 gap-4 text-center">
+                        {navLinks.map((link) => (
+                          <SheetClose asChild key={link.href}>
+                            <Link
+                                href={link.href}
+                                className={cn(
+                                "text-3xl font-bold transition-colors hover:text-primary",
+                                pathname === link.href && "text-primary"
+                                )}
+                            >
+                                {link.label}
+                            </Link>
+                          </SheetClose>
+                        ))}
+                        <Accordion type="single" collapsible className="w-full max-w-sm mx-auto text-center border-none">
+                            <AccordionItem value="services" className="border-b-0">
+                                <AccordionTrigger className="text-3xl font-bold justify-center [&[data-state=open]>svg]:rotate-180 hover:no-underline hover:text-primary transition-colors">
+                                Services
+                                </AccordionTrigger>
+                                <AccordionContent>
+                                    <div className="flex flex-col gap-4 mt-4">
+                                    {services.map((service) => (
+                                        <SheetClose asChild key={service.href}>
+                                            <Link href={service.href} className="text-xl text-muted-foreground hover:text-primary transition-colors">
+                                            {service.title}
+                                            </Link>
+                                        </SheetClose>
+                                    ))}
+                                    </div>
+                                </AccordionContent>
+                            </AccordionItem>
+                        </Accordion>
+                    </nav>
+                     <div className="p-8 mt-auto">
+                        <SheetClose asChild>
+                            <Button asChild className="w-full btn-gradient-accent" size="lg">
+                                <Link href="/contact">Get Consultation</Link>
+                            </Button>
+                        </SheetClose>
+                    </div>
+                </div>
             </SheetContent>
           </Sheet>
         </div>

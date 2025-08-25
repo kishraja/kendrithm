@@ -31,7 +31,7 @@ export function Hero() {
               </Button>
             </div>
           </div>
-          <div className="relative w-full h-96 md:h-full">
+          <div className="relative w-full h-64 md:h-full">
             <spline-viewer
               loading-anim-type="spinner-big-dark"
               url="https://prod.spline.design/q-gT2vnt312wzFEk/scene.splinecode"
