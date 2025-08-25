@@ -1,3 +1,7 @@
+
+"use client";
+
+import { useState, useMemo } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -5,7 +9,10 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
+// Metadata needs to be exported from the page, but since we are making this a client component,
+// we can't export it directly. We can keep a separate metadata export for static analysis.
 export const metadata: Metadata = {
   title: 'Blog - Kendrithm',
   description: 'Insights and articles on digital marketing, SEO, SEM, SMM, and web development from the experts at Kendrithm.',
@@ -44,9 +51,30 @@ const blogPosts = [
     aiHint: 'website design',
     slug: 'website-redesign-signs',
   },
+  {
+    title: 'Getting Started with React Native for Mobile Apps',
+    category: 'Mobile Development',
+    excerpt: 'A beginner-friendly guide to building your first cross-platform mobile application using React Native.',
+    image: 'https://placehold.co/600x400.png',
+    aiHint: 'mobile phone development',
+    slug: 'react-native-guide',
+  },
 ];
 
+const categories = ['All', 'SEO', 'SEM', 'SMM', 'Web Development', 'Mobile Development'];
+
 export default function BlogPage() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const filteredPosts = useMemo(() => {
+    return blogPosts.filter(post => {
+      const matchesCategory = activeCategory === 'All' || post.category === activeCategory;
+      const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) || post.excerpt.toLowerCase().includes(searchTerm.toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
+  }, [searchTerm, activeCategory]);
+
   return (
     <div className="container mx-auto px-4 md:px-6 py-12 md:py-24">
       <section className="text-center mb-12">
@@ -58,38 +86,56 @@ export default function BlogPage() {
       
       <section className="mb-12">
         <div className="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto">
-            <Input placeholder="Search articles..." className="bg-background/50" />
-            <Button className='bg-accent hover:bg-accent/80'>Search</Button>
+            <Input 
+              placeholder="Search articles..." 
+              className="bg-background/50"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
         </div>
         <div className="flex justify-center gap-2 mt-4 flex-wrap">
-            <Button variant="ghost">All</Button>
-            <Button variant="ghost">SEO</Button>
-            <Button variant="ghost">SEM</Button>
-            <Button variant="ghost">SMM</Button>
-            <Button variant="ghost">Digital Marketing</Button>
+            {categories.map(category => (
+                <Button 
+                    key={category}
+                    variant="ghost"
+                    onClick={() => setActiveCategory(category)}
+                    className={cn(
+                        activeCategory === category && 'bg-primary/20 text-primary'
+                    )}
+                >
+                    {category}
+                </Button>
+            ))}
         </div>
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {blogPosts.map((post) => (
-          <Link href={`/blog/${post.slug}`} key={post.title} className="block h-full">
-            <Card className="glass-card h-full flex flex-col group overflow-hidden transition-all duration-300 transform hover:-translate-y-2 hover:border-primary">
-              <CardHeader className="p-0">
-                <Image src={post.image} data-ai-hint={post.aiHint} alt={post.title} width={600} height={400} className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
-              </CardHeader>
-              <CardContent className="p-6 flex-grow">
-                <span className="text-primary font-semibold text-sm">{post.category}</span>
-                <CardTitle className="mt-2">{post.title}</CardTitle>
-                <p className="text-muted-foreground mt-2 line-clamp-3">{post.excerpt}</p>
-              </CardContent>
-              <CardFooter className="p-6 pt-0 mt-auto">
-                <span className="font-semibold text-accent flex items-center gap-2">
-                  Read More <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </CardFooter>
-            </Card>
-          </Link>
-        ))}
+        {filteredPosts.length > 0 ? (
+          filteredPosts.map((post) => (
+            <Link href={`/blog/${post.slug}`} key={post.title} className="block h-full">
+              <Card className="glass-card h-full flex flex-col group overflow-hidden transition-all duration-300 transform hover:-translate-y-2 hover:border-primary">
+                <CardHeader className="p-0">
+                  <Image src={post.image} data-ai-hint={post.aiHint} alt={post.title} width={600} height={400} className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300" />
+                </CardHeader>
+                <CardContent className="p-6 flex-grow">
+                  <span className="text-primary font-semibold text-sm">{post.category}</span>
+                  <CardTitle className="mt-2">{post.title}</CardTitle>
+                  <p className="text-muted-foreground mt-2 line-clamp-3">{post.excerpt}</p>
+                </CardContent>
+                <CardFooter className="p-6 pt-0 mt-auto">
+                  <span className="font-semibold text-accent flex items-center gap-2">
+                    Read More <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </CardFooter>
+              </Card>
+            </Link>
+          ))
+        ) : (
+          <div className="col-span-full text-center py-12">
+            <h3 className="text-2xl font-bold">No posts found</h3>
+            <p className="text-muted-foreground mt-2">Try adjusting your search or filters.</p>
+          </div>
+        )}
       </section>
     </div>
   );

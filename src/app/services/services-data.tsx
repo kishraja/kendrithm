@@ -1,3 +1,4 @@
+
 import { ReactElement } from "react";
 import { Code, Search, LineChart, Users, BarChart, Smartphone } from 'lucide-react';
 
@@ -87,7 +88,7 @@ export const services: Service[] = [
         longDescription: 'Turn your ideas into powerful mobile applications. We specialize in developing intuitive, high-performance mobile apps for both iOS and Android platforms, ensuring a seamless user experience that drives engagement and business value.',
         features: [
             { title: 'iOS & Android Development', description: 'Native app development for optimal performance and user experience.' },
-            { title: 'Cross-Platform Solutions', description: 'Efficient development using frameworks like React Native to reach a wider audience.' },
+            { title: 'Cross-Platform (React Native)', description: 'Efficient development using frameworks like React Native to reach a wider audience.' },
             { title: 'UI/UX Design for Mobile', description: 'Creating beautiful and intuitive interfaces that users love.' },
             { title: 'App Store Submission & Support', description: 'Guiding you through the app store submission process and providing ongoing support.' },
         ],

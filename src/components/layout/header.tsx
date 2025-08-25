@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -5,7 +6,7 @@ import { usePathname } from "next/navigation";
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
-import { Mountain } from "lucide-react";
+import { Mountain, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Accordion,
@@ -56,6 +57,11 @@ const services = [
     href: "/services/performance-marketing",
     description: "Data-driven campaigns on Google & Meta for maximum ROI.",
   },
+  {
+    title: "Mobile App Development",
+    href: "/services/mobile-app-development",
+    description: "Building native and cross-platform mobile apps for iOS and Android.",
+  }
 ];
 
 const AnimatedHamburgerIcon = ({ open }: { open: boolean }) => (
@@ -78,6 +84,13 @@ export function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      setIsMobileMenuOpen(false);
+    }
+  }, [pathname]);
 
   return (
     <header
@@ -122,60 +135,66 @@ export function Header() {
           </Button>
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden">
+              <Button variant="ghost" size="icon" className="lg:hidden text-foreground">
                 <AnimatedHamburgerIcon open={isMobileMenuOpen} />
                 <span className="sr-only">Toggle navigation menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="bg-background/95 w-full h-full p-0">
-                <div className="flex flex-col h-full">
-                    <div className="flex justify-between items-center p-6 border-b border-primary/20">
-                         <Link href="/" className="flex items-center gap-2 font-bold text-xl">
-                            <Mountain className="h-6 w-6 text-primary" />
-                            <span>Kendrithm</span>
+            <SheetContent side="right" className="bg-background/95 w-full h-full p-0 flex flex-col"
+                // Hiding the default close button
+                onInteractOutside={(e) => { e.preventDefault(); }}
+            >
+                <div className="flex justify-between items-center p-6 border-b border-primary/20">
+                     <Link href="/" className="flex items-center gap-2 font-bold text-xl">
+                        <Mountain className="h-6 w-6 text-primary" />
+                        <span>Kendrithm</span>
+                    </Link>
+                    <SheetClose asChild>
+                        <Button variant="ghost" size="icon">
+                            <X className="h-6 w-6" />
+                            <span className="sr-only">Close menu</span>
+                        </Button>
+                    </SheetClose>
+                </div>
+                <nav className="flex flex-col flex-1 p-8 gap-4 text-left">
+                    {navLinks.map((link) => (
+                      <SheetClose asChild key={link.href}>
+                        <Link
+                            href={link.href}
+                            className={cn(
+                            "text-lg font-medium transition-colors hover:text-primary",
+                            pathname === link.href && "text-primary"
+                            )}
+                        >
+                            {link.label}
                         </Link>
-                        {/* The close button is now handled by the animated icon in the trigger */}
-                    </div>
-                    <nav className="flex flex-col flex-1 p-8 gap-4 text-left">
-                        {navLinks.map((link) => (
-                          <SheetClose asChild key={link.href}>
-                            <Link
-                                href={link.href}
-                                className={cn(
-                                "text-xl font-medium transition-colors hover:text-primary",
-                                pathname === link.href && "text-primary"
-                                )}
-                            >
-                                {link.label}
-                            </Link>
-                          </SheetClose>
-                        ))}
-                        <Accordion type="single" collapsible className="w-full text-left border-none">
-                            <AccordionItem value="services" className="border-b-0">
-                                <AccordionTrigger className="text-xl font-medium justify-start gap-2 py-2 [&[data-state=open]>svg]:rotate-180 hover:no-underline hover:text-primary transition-colors">
-                                Services
-                                </AccordionTrigger>
-                                <AccordionContent className="pl-4">
-                                    <div className="flex flex-col gap-4 mt-2">
-                                    {services.map((service) => (
-                                        <SheetClose asChild key={service.href}>
-                                            <Link href={service.href} className="text-base text-muted-foreground hover:text-primary transition-colors">
-                                            {service.title}
-                                            </Link>
-                                        </SheetClose>
-                                    ))}
-                                    </div>
-                                </AccordionContent>
-                            </AccordionItem>
-                        </Accordion>
-                    </nav>
-                     <div className="p-8 mt-auto">
-                        <SheetClose asChild>
-                            <Button asChild className="w-auto btn-gradient-accent">
-                                <Link href="/contact">Get Consultation</Link>
-                            </Button>
-                        </SheetClose>
-                    </div>
+                      </SheetClose>
+                    ))}
+                    <Accordion type="single" collapsible className="w-full text-left border-none">
+                        <AccordionItem value="services" className="border-b-0">
+                            <AccordionTrigger className="text-lg font-medium justify-start gap-2 py-2 [&[data-state=open]>svg]:rotate-180 hover:no-underline hover:text-primary transition-colors">
+                            Services
+                            </AccordionTrigger>
+                            <AccordionContent className="pl-4">
+                                <div className="flex flex-col gap-4 mt-2">
+                                {services.map((service) => (
+                                    <SheetClose asChild key={service.href}>
+                                        <Link href={service.href} className="text-base text-muted-foreground hover:text-primary transition-colors">
+                                        {service.title}
+                                        </Link>
+                                    </SheetClose>
+                                ))}
+                                </div>
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
+                </nav>
+                 <div className="p-8 mt-auto">
+                    <SheetClose asChild>
+                        <Button asChild size="lg" className="w-full btn-gradient-accent text-left justify-start">
+                            <Link href="/contact">Get Consultation</Link>
+                        </Button>
+                    </SheetClose>
                 </div>
             </SheetContent>
           </Sheet>
