@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
-import { Mountain, X } from "lucide-react";
+import { Mountain } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Accordion,
@@ -134,15 +134,15 @@ export function Header() {
                             <Mountain className="h-6 w-6 text-primary" />
                             <span>Kendrithm</span>
                         </Link>
-                        {/* The close button is now handled by the animated icon */}
+                        {/* The close button is now handled by the animated icon in the trigger */}
                     </div>
-                    <nav className="flex flex-col justify-center flex-1 p-8 gap-4 text-center">
+                    <nav className="flex flex-col flex-1 p-8 gap-4 text-left">
                         {navLinks.map((link) => (
                           <SheetClose asChild key={link.href}>
                             <Link
                                 href={link.href}
                                 className={cn(
-                                "text-2xl font-bold transition-colors hover:text-primary",
+                                "text-xl font-medium transition-colors hover:text-primary",
                                 pathname === link.href && "text-primary"
                                 )}
                             >
@@ -150,16 +150,16 @@ export function Header() {
                             </Link>
                           </SheetClose>
                         ))}
-                        <Accordion type="single" collapsible className="w-full max-w-sm mx-auto text-center border-none">
+                        <Accordion type="single" collapsible className="w-full text-left border-none">
                             <AccordionItem value="services" className="border-b-0">
-                                <AccordionTrigger className="text-2xl font-bold justify-center [&[data-state=open]>svg]:rotate-180 hover:no-underline hover:text-primary transition-colors">
+                                <AccordionTrigger className="text-xl font-medium justify-start gap-2 py-2 [&[data-state=open]>svg]:rotate-180 hover:no-underline hover:text-primary transition-colors">
                                 Services
                                 </AccordionTrigger>
-                                <AccordionContent>
-                                    <div className="flex flex-col gap-4 mt-4">
+                                <AccordionContent className="pl-4">
+                                    <div className="flex flex-col gap-4 mt-2">
                                     {services.map((service) => (
                                         <SheetClose asChild key={service.href}>
-                                            <Link href={service.href} className="text-lg text-muted-foreground hover:text-primary transition-colors">
+                                            <Link href={service.href} className="text-base text-muted-foreground hover:text-primary transition-colors">
                                             {service.title}
                                             </Link>
                                         </SheetClose>
@@ -171,7 +171,7 @@ export function Header() {
                     </nav>
                      <div className="p-8 mt-auto">
                         <SheetClose asChild>
-                            <Button asChild className="w-full btn-gradient-accent" size="lg">
+                            <Button asChild className="w-auto btn-gradient-accent">
                                 <Link href="/contact">Get Consultation</Link>
                             </Button>
                         </SheetClose>
