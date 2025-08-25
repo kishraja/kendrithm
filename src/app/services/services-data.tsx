@@ -1,5 +1,5 @@
 import { ReactElement } from "react";
-import { Code, Search, LineChart, Users, BarChart } from 'lucide-react';
+import { Code, Search, LineChart, Users, BarChart, Smartphone } from 'lucide-react';
 
 export interface Service {
     slug: string;
@@ -77,6 +77,19 @@ export const services: Service[] = [
             { title: 'Meta Ads (Facebook & Instagram)', description: 'Targeted advertising on the world\'s largest social platforms.' },
             { title: 'Multi-platform Campaigns', description: 'Integrated campaigns that reach your customers wherever they are online.' },
             { title: 'A/B Testing & Optimization', description: 'Continuously testing and refining for peak campaign performance.' },
+        ],
+    },
+    {
+        slug: 'mobile-app-development',
+        title: 'Mobile App Development',
+        icon: <Smartphone className="w-8 h-8 text-primary" />,
+        shortDescription: 'Building native and cross-platform mobile apps for iOS and Android.',
+        longDescription: 'Turn your ideas into powerful mobile applications. We specialize in developing intuitive, high-performance mobile apps for both iOS and Android platforms, ensuring a seamless user experience that drives engagement and business value.',
+        features: [
+            { title: 'iOS & Android Development', description: 'Native app development for optimal performance and user experience.' },
+            { title: 'Cross-Platform Solutions', description: 'Efficient development using frameworks like React Native to reach a wider audience.' },
+            { title: 'UI/UX Design for Mobile', description: 'Creating beautiful and intuitive interfaces that users love.' },
+            { title: 'App Store Submission & Support', description: 'Guiding you through the app store submission process and providing ongoing support.' },
         ],
     }
 ];

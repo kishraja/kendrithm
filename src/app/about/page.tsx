@@ -1,19 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, Zap, Users, Target } from 'lucide-react';
+import { TeamCarousel } from '@/components/about/team-carousel';
 
 export const metadata: Metadata = {
   title: 'About Us - Kendrithm',
   description: 'Learn about Kendrithm, our mission, vision, values, and the team driving digital marketing and web development success.',
 };
-
-const teamMembers = [
-  { name: 'Alex Johnson', role: 'CEO & Founder', image: 'https://placehold.co/400x400.png', aiHint: 'person portrait' },
-  { name: 'Maria Garcia', role: 'Head of Marketing', image: 'https://placehold.co/400x400.png', aiHint: 'woman professional' },
-  { name: 'David Chen', role: 'Lead Developer', image: 'https://placehold.co/400x400.png', aiHint: 'man professional' },
-  { name: 'Emily White', role: 'SEO Specialist', image: 'https://placehold.co/400x400.png', aiHint: 'woman smiling' },
-];
 
 const values = [
     { icon: <Zap className="w-6 h-6 text-primary" />, title: 'Innovation', description: 'We constantly adapt to the latest digital trends to keep you ahead.'},
@@ -72,18 +66,7 @@ export default function AboutPage() {
             The passionate minds behind your digital success.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {teamMembers.map((member) => (
-            <div key={member.name} className="relative group overflow-hidden rounded-lg">
-              <Image src={member.image} data-ai-hint={member.aiHint} alt={member.name} width={400} height={400} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-              <div className="absolute bottom-0 left-0 p-4">
-                <h3 className="text-xl font-bold text-white">{member.name}</h3>
-                <p className="text-primary">{member.role}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <TeamCarousel />
       </section>
     </div>
   );
